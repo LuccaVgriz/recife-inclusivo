@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Recife +Inclusivo — protótipo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--bg:#f3f6f7;--sf:#fff;--ink:#12283a;--mut:#4a5f70;--br:#0d6b78;--onbr:#fff;--ac:#f2b705;--ln:#c4d3da;--bad:#b3261e;--mid:#9a6200;--ok:#1b7a43;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1c26;--sf:#172a38;--ink:#eaf2f6;--mut:#a9bcc8;--br:#4fc3d0;--onbr:#06222a;--ln:#2c4556;--bad:#ff8a80;--mid:#ffc857;--ok:#6fdc9a}}
+:root[data-hc]{--bg:#000;--sf:#000;--ink:#fff;--mut:#fff;--br:#ffe600;--onbr:#000;--ac:#ffe600;--ln:#fff;--bad:#ff6b6b;--mid:#ffe600;--ok:#5dff9a}
+*{box-sizing:border-box}
+html{height:100%;font-size:100%}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;line-height:1.45}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+#app{max-width:440px;margin:0 auto;height:100%;display:flex;flex-direction:column;background:var(--bg)}
+header{padding:14px 18px;background:var(--br);color:var(--onbr);font-weight:700;font-size:1.1rem;border-bottom:6px solid var(--ac)}
+header small{display:block;font-weight:400;opacity:.9;font-size:.8rem}
+main{flex:1;overflow-y:auto;padding:18px 18px 110px}
+h1{font-size:1.45rem;line-height:1.2;margin:0 0 14px}
+h2{font-size:1.1rem;margin:18px 0 8px}
+p{margin:0 0 10px}
+.mut{color:var(--mut);font-size:.9rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.simple .grid{grid-template-columns:1fr}
+.simple .extra{display:none}
+.svc{background:var(--sf);border:2px solid var(--ln);border-radius:14px;padding:16px 10px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;min-height:84px}
+.svc b{display:block;font-size:1.5rem}
+.card{background:var(--sf);border:2px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:10px}
+.btn{font:inherit;font-weight:700;background:var(--br);color:var(--onbr);border:2px solid var(--br);border-radius:12px;padding:12px 16px;cursor:pointer;min-height:48px}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ln)}
+.btn.full{width:100%}
+.map{position:relative;border:2px solid var(--ln);border-radius:14px;overflow:hidden;background:var(--sf)}
+.map svg{display:block;width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;border:3px solid var(--sf);color:#fff;font:700 1.1rem inherit;font-family:inherit;cursor:pointer}
+.pin.grave{background:var(--bad)}.pin.media{background:var(--mid)}.pin.ok{background:var(--ok)}
+:root[data-hc] .pin{color:#000}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0;font-size:.85rem}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--sf);border:2px solid var(--ln);border-radius:10px;padding:11px}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;border:2px solid currentColor;border-radius:99px;padding:1px 10px}
+.t-grave{color:var(--bad)}.t-media{color:var(--mid)}.t-ok{color:var(--ok)}
+.steps{display:flex;gap:6px;margin-top:10px}
+.steps span{flex:1;text-align:center;font-size:.78rem;padding:6px 2px;border:2px solid var(--ln);border-radius:8px;color:var(--mut)}
+.steps span.on{background:var(--br);border-color:var(--br);color:var(--onbr);font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+nav{position:fixed;left:0;right:0;bottom:0;max-width:440px;margin:0 auto;display:flex;background:var(--sf);border-top:2px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;font:inherit;font-size:.74rem;background:none;border:0;color:var(--mut);padding:9px 2px;cursor:pointer;min-height:56px}
+nav button[aria-current=page]{color:var(--br);font-weight:700;box-shadow:inset 0 3px 0 var(--br)}
+nav button i{display:block;font-style:normal;font-size:1.25rem}
+.fab{position:fixed;right:max(12px,calc(50% - 208px));bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--ac);color:#000;border:3px solid var(--ink);border-radius:99px;font:700 .95rem inherit;font-family:inherit;padding:11px 16px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheet>div{width:100%;max-width:440px;max-height:88%;overflow-y:auto;background:var(--sf);border-radius:20px 20px 0 0;padding:18px;border:2px solid var(--ln)}
+.sw{display:flex;justify-content:space-between;align-items:center;width:100%;font:inherit;color:var(--ink);background:none;border:2px solid var(--ln);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;min-height:50px;text-align:left}
+.sw em{font-style:normal;font-weight:700;border-radius:99px;padding:2px 12px;border:2px solid var(--ln)}
+.sw[aria-checked=true] em{background:var(--br);color:var(--onbr);border-color:var(--br)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{font:inherit;background:transparent;color:var(--ink);border:2px solid var(--ln);border-radius:99px;padding:6px 14px;cursor:pointer}
+#lib{position:fixed;top:calc(64px + env(safe-area-inset-top,0px));right:10px;width:160px;background:var(--sf);border:3px solid var(--br);border-radius:14px;padding:8px;text-align:center;font-size:.78rem}
+#lib[hidden]{display:none}
+#lib b{display:block;font-size:2.6rem;line-height:1.1}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;max-width:90%;font-weight:700;z-index:5}
+#toast:empty{display:none}
+.chip[aria-pressed=true]{background:var(--br);color:var(--onbr);border-color:var(--br);font-weight:700}
+.stats{display:flex;gap:8px;margin-bottom:12px}.stats .card{flex:1;margin:0;text-align:center;padding:10px 4px;font-size:.8rem}.stats b{display:block;font-size:1.7rem}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>Recife +Inclusivo<small>Tecnologia para uma cidade mais acessível, integrada ao Conecta Recife</small></header>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div id="lib" hidden><b aria-hidden="true">🤟</b>Intérprete virtual de LIBRAS (simulação)<div id="cap" class="mut"></div></div>
+<button class="fab" data-act="open" aria-haspopup="dialog">♿ Acessibilidade</button>
+<nav id="nav" aria-label="Menu principal"></nav>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="sheet" id="sheet" hidden>
+  <div role="dialog" aria-modal="true" aria-labelledby="pt">
+    <div class="row"><h1 id="pt" style="margin:0">Painel de acessibilidade</h1><button class="btn alt" data-act="close">Fechar</button></div>
+    <h2>Visual</h2>
+    <button class="sw" role="switch" data-act="tg" data-k="hc"><span>Alto contraste</span><em></em></button>
+    <div class="row card"><span>Tamanho do texto</span><span><button class="btn alt" data-act="fs" data-d="-10" aria-label="Diminuir texto">A−</button> <button class="btn alt" data-act="fs" data-d="10" aria-label="Aumentar texto">A+</button></span></div>
+    <button class="sw" role="switch" data-act="tg" data-k="simple"><span>Modo simples (menos itens)</span><em></em></button>
+    <h2>Audição e voz</h2>
+    <button class="sw" role="switch" data-act="tg" data-k="sr"><span>Leitor de tela (lê o que você toca)</span><em></em></button>
+    <button class="sw" role="switch" data-act="tg" data-k="libras"><span>Intérprete virtual de LIBRAS</span><em></em></button>
+    <button class="btn full" data-act="voice">🎤 Falar um comando</button>
+    <p class="mut" style="margin-top:8px">Ou toque em um exemplo:</p>
+    <div class="chips" id="chips"></div>
+  </div>
+</div>
+
+<script>
+const S={tab:'home',sel:null,photo:false,hc:false,simple:false,sr:false,libras:false,fs:100,
+reports:[
+{id:1,d:'mot',tipo:'Rampa quebrada',local:'Unidade de saúde, Boa Vista',sev:'grave',st:1,v:12,x:34,y:34},
+{id:2,d:'mot',tipo:'Calçada com obstáculo',local:'Praça do Derby',sev:'media',st:0,v:7,x:66,y:24},
+{id:3,d:'vis',tipo:'Sem piso tátil',local:'Secretaria, Santo Amaro',sev:'grave',st:0,v:9,x:20,y:68},
+{id:4,d:'mot',tipo:'Rampa acessível',local:'Escola municipal, Graças',sev:'ok',st:2,v:3,x:74,y:72},
+{id:5,d:'aud',tipo:'Alerta sem aviso luminoso',local:'Guichê da Secretaria de Saúde',sev:'media',st:0,v:5,x:50,y:56}],f:'all'};
+const TABS=[['home','🏠','Início'],['map','🗺️','Mapa'],['report','📸','Registrar'],['track','📋','Acompanhar'],['staff','🏛️','Servidor']];
+const ST=['Recebido','Em análise','Resolvido'];
+const PRO=[['vis','👁️','Baixa visão ou cegueira'],['aud','🤟','Surdez ou deficiência auditiva'],['mot','♿','Dificuldade motora'],['cog','🧩','Prefiro uma tela mais simples']];
+const D={'Calçada com obstáculo':'mot','Rampa quebrada':'mot','Sem piso tátil':'vis','Elevador sem funcionar':'mot','Sinalização inadequada':'vis','Alerta sem aviso luminoso':'aud'};
+const DN={mot:'pessoas com deficiência motora',vis:'pessoas com deficiência visual',aud:'pessoas com deficiência auditiva'};
+const SEV={grave:['Grave','!'],media:['Média','~'],ok:['Acessível','✓']};
+const SVC=[['🏥','Saúde'],['🏫','Educação'],['📄','Documentos'],['📣','Ouvidoria'],['📅','Agendamentos'],['🏠','IPTU e taxas']];
+const $=s=>document.querySelector(s);
+const tag=r=>`<span class="tag t-${r.sev}">${SEV[r.sev][1]} ${SEV[r.sev][0]}</span>`;
+const steps=r=>`<div class="steps">${ST.map((s,i)=>`<span class="${i<=r.st?'on':''}">${s}</span>`).join('')}</div>`;
+
+const V={
+home:()=>`<h1>Olá! Como podemos facilitar seu acesso?</h1><p class="mut">Escolha o que mais ajuda e o painel se ajusta sozinho.</p><div class="grid">${PRO.map(p=>`<button class="svc" data-act="pro" data-p="${p[0]}"><b aria-hidden="true">${p[1]}</b>${p[2]}</button>`).join('')}</div><h2>Serviços da Prefeitura</h2>
+<div class="grid">${SVC.map((s,i)=>`<button class="svc ${i>3?'extra':''}" data-act="svc" data-n="${s[1]}"><b aria-hidden="true">${s[0]}</b>${s[1]}</button>`).join('')}</div>
+<div class="card extra" style="margin-top:14px"><b>Encontrou uma barreira na rua?</b><p class="mut">Registre no mapa para a Prefeitura priorizar a melhoria.</p><button class="btn" data-act="tab" data-t="report">Registrar barreira</button></div>
+<p class="mut extra">Dica: o botão amarelo “Acessibilidade” fica em todas as telas.</p>`,
+map:()=>{const r=S.reports.find(x=>x.id===S.sel);return `<h1>Mapa de acessibilidade</h1>
+<div class="chips" style="margin:0 0 10px">${[['all','Todas'],['mot','Motora'],['vis','Visual'],['aud','Auditiva']].map(f=>`<button class="chip" data-act="flt" data-f="${f[0]}" aria-pressed="${S.f===f[0]}">${f[1]}</button>`).join('')}</div>
+<div class="map"><svg viewBox="0 0 300 220" aria-hidden="true"><rect width="300" height="220" fill="none"/>
+<path d="M0 110 C60 80 90 140 150 110 S250 80 300 120" stroke="var(--br)" stroke-width="16" fill="none" opacity=".35"/>
+<g fill="none" stroke="var(--ln)" stroke-width="2"><path d="M40 0V220M120 0V220M210 0V220M0 40H300M0 180H300"/></g></svg>
+${S.reports.filter(p=>S.f==='all'||p.d===S.f).map(p=>`<button class="pin ${p.sev}" style="left:${p.x}%;top:${p.y}%" data-act="pin" data-id="${p.id}" aria-label="${p.tipo}, ${p.local}, ${SEV[p.sev][0]}">${SEV[p.sev][1]}</button>`).join('')}</div>
+<div class="leg"><span>! Grave</span><span>~ Média</span><span>✓ Acessível</span></div>
+${r?`<div class="card"><div class="row"><b>${r.tipo}</b>${tag(r)}</div><p>${r.local}</p><p class="mut">Afeta mais ${DN[r.d]}. ${r.v} pessoas confirmaram este relato.</p>${steps(r)}<button class="btn alt" style="margin-top:10px" data-act="vote" data-id="${r.id}">Eu também vi isso</button></div>`:'<p class="mut">Toque em um ponto do mapa para ver os detalhes.</p>'}`},
+report:()=>`<h1>Registrar barreira</h1>
+<label for="f-tipo">Tipo de barreira</label><select id="f-tipo"><option>Calçada com obstáculo</option><option>Rampa quebrada</option><option>Sem piso tátil</option><option>Elevador sem funcionar</option><option>Sinalização inadequada</option><option>Alerta sem aviso luminoso</option></select>
+<label for="f-local">Onde fica?</label><input id="f-local" placeholder="Ex.: Posto de saúde, Rua da Aurora">
+<label for="f-sev">Gravidade</label><select id="f-sev"><option value="grave">Grave: impede o acesso</option><option value="media">Média: dificulta o acesso</option></select>
+<label for="f-desc">Descreva (opcional)</label><textarea id="f-desc" rows="3"></textarea>
+<button class="btn alt full" style="margin-top:12px" data-act="photo">${S.photo?'✅ Foto anexada (toque para remover)':'📷 Anexar foto'}</button>
+<button class="btn full" style="margin-top:10px" data-act="submit">Enviar relato</button>`,
+track:()=>`<h1>Acompanhar relatos</h1>${S.reports.map(r=>`<div class="card"><div class="row"><b>${r.tipo}</b>${r.mine?'<span class="tag">Seu relato</span>':''}</div><p class="mut">${r.local}</p>${steps(r)}</div>`).join('')}`,
+staff:()=>`<h1>Painel do servidor</h1><div class="stats"><div class="card"><b>${S.reports.length}</b>relatos</div><div class="card"><b>${S.reports.filter(r=>r.sev==='grave'&&r.st<2).length}</b>graves abertos</div><div class="card"><b>${S.reports.filter(r=>r.st===2).length}</b>resolvidos</div></div><p class="mut">Locais com mais relatos aparecem primeiro.</p>${[...S.reports].sort((a,b)=>b.v-a.v).map(r=>`<div class="card"><div class="row"><b>${r.tipo}</b>${tag(r)}</div><p>${r.local}</p><p class="mut">${r.v} confirmações · Status: ${ST[r.st]}</p>${r.st<2?`<button class="btn" data-act="adv" data-id="${r.id}">Avançar para “${ST[r.st+1]}”</button>`:''}</div>`).join('')}`
+};
+
+function toast(t){const e=$('#toast');e.textContent=t;clearTimeout(toast.h);toast.h=setTimeout(()=>e.textContent='',3200)}
+function speak(t){if(!S.sr||!t)return;$('#cap').textContent=t.slice(0,90);if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';speechSynthesis.speak(u)}}
+function render(){
+  $('#main').innerHTML=V[S.tab]();
+  $('#nav').innerHTML=TABS.map(t=>`<button data-act="tab" data-t="${t[0]}" ${S.tab===t[0]?'aria-current="page"':''}><i aria-hidden="true">${t[1]}</i>${t[2]}</button>`).join('');
+  const d=document.documentElement;d.toggleAttribute('data-hc',S.hc);d.style.fontSize=S.fs+'%';
+  document.body.classList.toggle('simple',S.simple);
+  $('#lib').hidden=!S.libras;
+  document.querySelectorAll('.sw').forEach(b=>{const on=S[b.dataset.k];b.setAttribute('aria-checked',on);b.querySelector('em').textContent=on?'Ligado':'Desligado'});
+}
+function go(t){S.tab=t;S.sel=null;render();$('#main').scrollTop=0;speak(($('#main h1')||{}).textContent)}
+function cmd(raw){
+  const t=raw.toLowerCase();toast('Comando: “'+raw+'”');
+  if(t.includes('mapa'))go('map');else if(t.includes('registr'))go('report');else if(t.includes('acompanh'))go('track');
+  else if(t.includes('servidor'))go('staff');else if(t.includes('início')||t.includes('inicio'))go('home');
+  else if(t.includes('contraste')){S.hc=!S.hc;render()}else if(t.includes('fechar'))$('#sheet').hidden=true;
+  else toast('Não entendi. Tente: mapa, registrar, acompanhar ou contraste.');
+}
+const A={
+tab:e=>go(e.dataset.t),
+pro:e=>{const p=e.dataset.p;Object.assign(S,{vis:{hc:true,fs:130,sr:true},aud:{libras:true},mot:{fs:120},cog:{simple:true,fs:115}}[p]);render();toast(p==='mot'?'Painel ajustado. Dica: use comandos de voz em Acessibilidade.':'Painel ajustado para você. Mude quando quiser em Acessibilidade.');speak('Painel de acessibilidade ajustado')},
+flt:e=>{S.f=e.dataset.f;S.sel=null;render()},
+open:()=>{$('#sheet').hidden=false;$('#sheet button.btn').focus();speak('Painel de acessibilidade')},
+close:()=>{$('#sheet').hidden=true},
+tg:e=>{S[e.dataset.k]=!S[e.dataset.k];render();speak(e.dataset.k==='sr'?'Leitor de tela ligado':'')},
+fs:e=>{S.fs=Math.min(150,Math.max(80,S.fs+ +e.dataset.d));render()},
+svc:e=>{toast('Protótipo: aqui abriria o serviço de '+e.dataset.n);speak(e.dataset.n)},
+pin:e=>{S.sel=+e.dataset.id;render();const r=S.reports.find(x=>x.id===S.sel);speak(r.tipo+', '+r.local+', gravidade '+SEV[r.sev][0])},
+vote:e=>{S.reports.find(x=>x.id===+e.dataset.id).v++;render();toast('Obrigado! Sua confirmação foi registrada.')},
+photo:()=>{S.photo=!S.photo;const k=['f-tipo','f-local','f-sev','f-desc'].map(i=>$('#'+i).value);render();['f-tipo','f-local','f-sev','f-desc'].forEach((i,n)=>$('#'+i).value=k[n])},
+submit:()=>{const l=$('#f-local').value.trim();if(!l){toast('Informe onde fica a barreira.');$('#f-local').focus();return}
+  S.reports.push({id:Date.now(),d:D[$('#f-tipo').value]||'mot',tipo:$('#f-tipo').value,local:l,sev:$('#f-sev').value,st:0,v:1,mine:true,x:15+Math.random()*70,y:15+Math.random()*70});
+  S.photo=false;go('track');toast('Relato enviado. Acompanhe o status aqui.')},
+adv:e=>{S.reports.find(x=>x.id===+e.dataset.id).st++;render();toast('Status atualizado. O cidadão será avisado.')},
+say:e=>{cmd(e.dataset.c);$('#sheet').hidden=true},
+voice:()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!R){toast('Voz indisponível neste navegador. Use os exemplos abaixo.');return}
+  const r=new R();r.lang='pt-BR';toast('Ouvindo…');r.onresult=ev=>{$('#sheet').hidden=true;cmd(ev.results[0][0].transcript)};r.onerror=()=>toast('Não consegui ouvir. Tente de novo.');r.start()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)A[b.dataset.act](b);else if(e.target.id==='sheet')A.close();
+  else if(S.sr){const t=e.target.closest('h1,h2,p,label,li');if(t)speak(t.textContent)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')A.close()});
+$('#chips').innerHTML=['mapa','registrar barreira','acompanhar','servidor','contraste','início'].map(c=>`<button class="chip" data-act="say" data-c="${c}">“${c}”</button>`).join('');
+render();
+</script>
+</body>
+</html>
